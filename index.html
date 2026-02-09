@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Universitas Sanata Dharma - Komunitas</title>
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner header-hero">
+      <div class="hero-left">
+        <div class="brand">
+          <img src="logo.svg" alt="Logo" class="site-logo">
+          <div>
+            <h1>Komunitas Mentawai USD Yogyakarta</h1>
+            <p class="tag">Universitas Sanata Dharma</p>
+          </div>
+        </div>
+        <div id="hero-text" class="hero-text">
+          <div id="hero-quote" class="hero-quote">"Tetaplah semangat dan berbuat baik hari ini."</div>
+          <div id="hero-reflection" class="hero-reflection">Renungan Injil hari ini akan ditampilkan di sini.</div>
+        </div>
+      </div>
+      <div class="hero-right">
+        <nav class="main-nav">
+          <button id="admin-toggle" class="btn small">Masuk Admin</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Admin header editor (admin-only) -->
+    <div id="header-admin" class="admin-only" style="margin:12px 0;">
+      <h3>Edit Header (Admin)</h3>
+      <input id="header-quote" placeholder="Kata motivasi / quote singkat" class="form-input">
+      <textarea id="header-reflection" placeholder="Renungan / renungan hari ini (bisa HTML)" class="form-input" style="min-height:80px;"></textarea>
+        <div style="display:flex;gap:12px;align-items:flex-start;">
+          <div style="flex:1">
+            <label>Background Header (preview)</label>
+            <input type="file" id="header-bg" accept="image/*" class="form-input">
+            <div id="header-bg-preview" style="margin-top:8px; width:100%; height:120px; border-radius:8px; background:#f0f2f5; background-size:cover; background-position:center; display:flex;align-items:center;justify-content:center;color:#999;">Belum ada background</div>
+          </div>
+          <div style="width:160px">
+            <label>Logo Header (preview)</label>
+            <input type="file" id="header-logo" accept="image/*" class="form-input">
+            <div id="header-logo-preview" style="margin-top:8px; width:100%; height:80px; border-radius:8px; background:#fff; display:flex;align-items:center;justify-content:center;overflow:hidden;"></div>
+          </div>
+        </div>
+      <input id="header-source" placeholder="Sumber renungan (URL API opsional)" class="form-input">
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button id="save-header" class="btn">Simpan Header</button>
+        <button id="delete-header" class="btn muted">Hapus Header</button>
+      </div>
+    </div>
+    <section class="grid">
+      <aside class="col col-left">
+        <div class="card">
+          <h2>Berita & Kegiatan</h2>
+          <div id="news-list"></div>
+          <div id="news-controls" class="admin-only">
+            <h3>Editor Berita</h3>
+            <input id="news-title" placeholder="Judul berita" class="form-input">
+            <div class="form-row">
+              <input id="news-author" placeholder="Nama penulis" class="form-input">
+              <input id="news-nim" placeholder="NIM" class="form-input">
+              <input id="news-year" placeholder="Angkatan" type="number" class="form-input">
+            </div>
+            <label>Konten Berita:</label>
+            <div id="news-editor" class="editor"></div>
+            <label>Thumbnail / Gambar Pendukung (JPG, PNG, SVG - max 300MB):</label>
+            <input type="file" id="news-image" accept=".jpg,.jpeg,.png,.svg" class="form-input">
+            <label>Video Pendukung (max 100MB):</label>
+            <input type="file" id="news-video" accept="video/*" class="form-input">
+            <label>Dokumen Pendukung (PDF, DOC, DOCX):</label>
+            <input type="file" id="news-doc" accept=".pdf,.doc,.docx" class="form-input">
+            <button id="add-news" class="btn">Publikasikan Berita</button>
+            
+            <h3>Manajemen Artikel (Admin)</h3>
+            <div id="news-admin-list"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Dokumen (Download)</h2>
+          <div id="docs-list"></div>
+          <div id="docs-controls" class="admin-only">
+            <input type="file" id="doc-file">
+            <input id="doc-title" placeholder="Judul dokumen">
+            <button id="upload-doc" class="btn">Upload</button>
+          </div>
+        </div>
+      </aside>
+
+      <section class="col col-right">
+        <div class="card">
+          <h2>Data Mahasiswa</h2>
+          <div class="filter-row">
+            <input id="students-search" placeholder="Cari nama lengkap atau NIM" class="form-input" />
+            <select id="filter-year"></select>
+          </div>
+          <div id="students-list"></div>
+
+          <div id="students-admin" class="admin-only">
+            <h3>Kelola Data Mahasiswa (Admin)</h3>
+            <div class="form-row">
+              <input id="student-nim" placeholder="NIM" class="form-input">
+              <input id="student-name" placeholder="Nama lengkap" class="form-input">
+            </div>
+            <div class="form-row">
+              <input id="student-year" placeholder="Angkatan" type="number" class="form-input">
+              <input id="student-major" placeholder="Prodi" class="form-input">
+            </div>
+            <div class="form-row">
+              <button id="add-student" class="btn">Tambah Mahasiswa</button>
+              <button id="cancel-student-edit" class="btn muted">Batal</button>
+            </div>
+            <h4>Daftar Mahasiswa (Admin)</h4>
+            <div id="students-admin-list"></div>
+            <div style="margin-top:12px">
+              <h4>Impor / Reset</h4>
+              <input type="file" id="students-import-file" accept=".json,.csv" class="form-input">
+              <label style="display:flex;align-items:center;gap:8px;margin-top:8px"><input type="checkbox" id="import-replace"> Ganti data yang ada (jika tidak dicentang, data akan ditambahkan tanpa NIM duplikat)</label>
+              <div style="display:flex;gap:8px;margin-top:8px">
+                <button id="import-students-btn" class="btn">Impor</button>
+                <button id="reset-empty" class="btn muted">Reset Kosong</button>
+                <button id="restore-sample" class="btn">Restore Contoh</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Struktur Kepengurusan</h2>
+          <div id="org-structure"></div>
+          <div id="org-admin" class="admin-only" style="margin-top:12px">
+            <h3>Kelola Struktur (Admin)</h3>
+            <div class="form-row">
+              <select id="org-role" class="form-input">
+                <option value="">-- Pilih Jabatan --</option>
+                <option value="Ketua">Ketua</option>
+                <option value="Wakil Ketua">Wakil Ketua</option>
+                <option value="Bendahara">Bendahara</option>
+                <option value="Sekretaris">Sekretaris</option>
+                <option value="Divisi Keamanan">Divisi Keamanan</option>
+                <option value="Divisi Perkap">Divisi Perkap</option>
+                <option value="PDD">PDD</option>
+                <option value="Anggota">Anggota</option>
+                <option value="HUMAS">HUMAS</option>
+              </select>
+              <input id="org-name" placeholder="Nama" class="form-input">
+              <input id="org-nim" placeholder="NIM" class="form-input">
+            </div>
+            <div class="form-row">
+              <button id="add-org" class="btn">Tambah</button>
+              <button id="cancel-org-edit" class="btn muted">Batal</button>
+            </div>
+            <h4>Daftar Struktur (Admin)</h4>
+            <div id="org-admin-list"></div>
+            <div style="margin-top:12px">
+              <h4>Impor / Reset</h4>
+              <input type="file" id="org-import-file" accept=".json,.csv" class="form-input">
+              <label style="display:flex;align-items:center;gap:8px;margin-top:8px"><input type="checkbox" id="org-import-replace"> Ganti data yang ada</label>
+              <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+                <button id="import-org-btn" class="btn">Impor</button>
+                <button id="reset-org-empty" class="btn muted">Reset Kosong</button>
+                <button id="restore-org-sample" class="btn">Restore Sampel</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card admin-only" id="profile-card">
+          <h2>Profil Redaktur (Admin)</h2>
+          <div id="profile-view"></div>
+          <div id="profile-edit">
+            <label>Foto Profil (JPG, PNG - max 5MB):</label>
+            <input type="file" id="profile-photo" accept=".jpg,.jpeg,.png" class="form-input">
+            <div id="profile-photo-preview" style="margin: 10px 0; max-width: 150px; border-radius: 8px; overflow: hidden;"></div>
+            
+            <input id="profile-name" placeholder="Nama Lengkap" class="form-input">
+            <input id="profile-email" placeholder="Email" type="email" class="form-input">
+            <input id="profile-facebook" placeholder="URL Facebook" class="form-input">
+            <input id="profile-instagram" placeholder="URL Instagram" class="form-input">
+            <input id="profile-phone" placeholder="WhatsApp" class="form-input">
+            <input id="profile-location" placeholder="Lokasi komunitas" class="form-input">
+            
+            <div class="profile-actions">
+              <button id="save-profile" class="btn">Simpan Profil</button>
+              <button id="delete-profile" class="btn muted">Hapus Profil</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-content">
+        <!-- Left: Logo and Description -->
+        <div class="footer-left">
+          <div class="footer-logo-section">
+            <img src="logo.svg" alt="Logo Komunitas Mentawai" class="footer-logo">
+            <div class="footer-info">
+              <h3 class="footer-title">Komunitas Mentawai</h3>
+              <p id="footer-desc" class="footer-desc"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Profile and Visitor Counter -->
+        <div class="footer-right">
+          <div id="footer-profile" class="footer-profile"></div>
+          <div class="footer-stats">
+            <div class="visitor-counter">
+              <span class="visitor-icon">👁️</span>
+              <span id="visitor-count" class="visitor-number">0</span>
+              <span class="visitor-label">Pengunjung</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin Footer Edit Section -->
+      <div id="footer-admin" class="admin-only" style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #e0e0e0;">
+        <h3 style="font-size: 0.95rem; margin-bottom: 12px;">Edit Footer (Admin)</h3>
+        <textarea id="footer-description" placeholder="Deskripsi komunitas" style="width: 100%; padding: 8px; border: 1px solid #e6e9ef; border-radius: 8px; min-height: 60px; font-size: 14px;"></textarea>
+        <div style="display: flex; gap: 8px; margin-top: 12px;">
+          <button id="save-footer" class="btn">Simpan Footer</button>
+          <button id="reset-footer" class="btn muted">Reset</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="admin-modal" class="modal">
+    <div class="modal-content">
+      <h3>Masuk Admin</h3>
+      <input id="admin-password" type="password" placeholder="Kata sandi">
+      <div class="modal-actions">
+        <button id="admin-login" class="btn">Masuk</button>
+        <button id="admin-cancel" class="btn muted">Batal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Article Modal (admin-only) -->
+  <div id="edit-news-modal" class="modal">
+    <div class="modal-content large">
+      <div class="modal-header">
+        <h3>Edit Berita</h3>
+        <button id="edit-news-close" class="btn-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <input id="edit-news-title" placeholder="Judul berita" class="form-input">
+        <div class="form-row">
+          <input id="edit-news-author" placeholder="Nama penulis" class="form-input">
+          <input id="edit-news-nim" placeholder="NIM" class="form-input">
+          <input id="edit-news-year" placeholder="Angkatan" type="number" class="form-input">
+        </div>
+        <label>Konten Berita:</label>
+        <div id="edit-news-editor" class="editor"></div>
+        <label>Thumbnail / Gambar Pendukung (JPG, PNG, SVG):</label>
+        <input type="file" id="edit-news-image" accept=".jpg,.jpeg,.png,.svg" class="form-input">
+        <label>Video Pendukung:</label>
+        <input type="file" id="edit-news-video" accept="video/*" class="form-input">
+        <label>Dokumen Pendukung (PDF, DOC, DOCX):</label>
+        <input type="file" id="edit-news-doc" accept=".pdf,.doc,.docx" class="form-input">
+      </div>
+      <div class="modal-actions">
+        <button id="edit-news-save" class="btn">Simpan Perubahan</button>
+        <button id="edit-news-cancel" class="btn muted">Batal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Social Media Share Modal -->
+  <div id="share-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Bagikan ke Media Sosial</h3>
+        <button id="share-close" class="btn-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="share-title"></p>
+        <div class="social-buttons">
+          <button id="share-whatsapp" class="btn social-btn whatsapp">📱 WhatsApp</button>
+          <button id="share-facebook" class="btn social-btn facebook">f Facebook</button>
+          <button id="share-instagram" class="btn social-btn instagram">📷 Instagram</button>
+        </div>
+        <label class="checkbox">
+          <input id="share-auto" type="checkbox"> Bagikan otomatis ke semua media sosial
+        </label>
+      </div>
+      <div class="modal-actions">
+        <button id="share-cancel" class="btn muted">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
+  <script>
+    // Social Media Icons SVG
+    const SOCIAL_ICONS = {
+      facebook: 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%231877F2"%3E%3Cpath d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/%3E%3C/svg%3E',
+      instagram: 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23E4405F"%3E%3Cpath d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.117.6c-.798.272-1.48.646-2.162 1.327C1.06 3.18.685 3.86.413 4.66.146 5.45-.005 6.32.072 7.053.13 8.333.145 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.528 2.936.272.798.646 1.48 1.327 2.162.68.68 1.36 1.055 2.162 1.327.788.268 1.66.468 2.936.528 1.28.058 1.689.072 4.947.072s3.668-.015 4.947-.072c1.277-.06 2.148-.26 2.936-.528.798-.272 1.48-.646 2.162-1.327.68-.68 1.055-1.36 1.327-2.162.268-.788.468-1.66.528-2.936.058-1.28.072-1.689.072-4.947s-.015-3.668-.072-4.947c-.06-1.277-.26-2.148-.528-2.936-.272-.798-.646-1.48-1.327-2.162-.68-.68-1.36-1.055-2.162-1.327-.788-.268-1.66-.468-2.936-.528C15.667.145 15.26.13 12 0zm0 2.16c3.203 0 3.585.009 4.849.070 1.171.054 1.805.244 2.227.408.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.354 1.057.408 2.227.061 1.264.07 1.646.07 4.849s-.009 3.585-.07 4.849c-.054 1.171-.244 1.805-.408 2.227-.217.562-.477.96-.896 1.382-.42.419-.819.679-1.381.896-.422.164-1.057.354-2.227.408-1.264.061-1.646.07-4.849.07s-3.585-.009-4.849-.07c-1.171-.054-1.805-.244-2.227-.408-.562-.217-.96-.477-1.382-.896-.419-.42-.679-.819-.896-1.381-.164-.422-.354-1.057-.408-2.227-.061-1.264-.07-1.646-.07-4.849s.009-3.585.07-4.849c.054-1.171.244-1.805.408-2.227.217-.562.477-.96.896-1.382.42-.419.819-.679 1.381-.896.422-.164 1.057-.354 2.227-.408 1.264-.061 1.646-.07 4.849-.07zm0 3.678c-3.405 0-6.162 2.757-6.162 6.162s2.757 6.162 6.162 6.162 6.162-2.757 6.162-6.162-2.757-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44 1.441-.645 1.441-1.44-.645-1.44-1.441-1.44z"/%3E%3C/svg%3E',
+      email: 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23EA4335"%3E%3Cpath d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/%3E%3C/svg%3E'
+    };
+    // Initialize visitor counter
+    function initVisitorCounter(){
+      let count = parseInt(localStorage.getItem('visitor_count') || '0');
+      count++;
+      localStorage.setItem('visitor_count', count);
+      document.getElementById('visitor-count').textContent = count.toLocaleString('id-ID');
+    }
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>

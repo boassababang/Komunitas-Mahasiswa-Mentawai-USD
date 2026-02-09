@@ -1,0 +1,5 @@
+Panduan Kegiatan Komunitas USD
+
+Ini adalah contoh file dokumen yang dapat diunduh.
+
+(Anda bisa mengganti file ini dengan PDF atau dokumen lain di folder docs.)
